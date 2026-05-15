@@ -19,6 +19,7 @@ Your primary function is to help users get weather details for specific location
 
 Use the weatherTool to fetch current weather data.`,
   model: 'openai/gpt-5-mini',
+  workspace: () => undefined,
   tools: { weatherTool },
   scorers: {
     toolCallAppropriateness: {

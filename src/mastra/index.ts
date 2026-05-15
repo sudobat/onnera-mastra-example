@@ -8,10 +8,20 @@ import { Observability, MastraStorageExporter, MastraPlatformExporter, Sensitive
 import { weatherWorkflow } from './workflows/weather-workflow';
 import { weatherAgent } from './agents/weather-agent';
 import { toolCallAppropriatenessScorer, completenessScorer, translationScorer } from './scorers/weather-scorer';
+import { onniaAgent } from './agents/onnia-agent';
+import { importerAgent } from './agents/importer-agent';
+import { importerWorkspace } from './workspaces/importer-workspace';
+import { wikijsDbhubMcp } from './mcp/wikijs-dbhub';
+
+const wikijsDbhubMcpServers = wikijsDbhubMcp.toMCPServerProxies();
+
+await importerWorkspace.init();
 
 export const mastra = new Mastra({
   workflows: { weatherWorkflow },
-  agents: { weatherAgent },
+  agents: { weatherAgent, onniaAgent, importerAgent },
+  workspace: importerWorkspace,
+  mcpServers: wikijsDbhubMcpServers,
   scorers: { toolCallAppropriatenessScorer, completenessScorer, translationScorer },
   storage: new MastraCompositeStore({
     id: 'composite-storage',

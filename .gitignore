@@ -8,3 +8,11 @@ dist
 *.db-*
 .netlify
 .vercel
+public/mastra.duckdb
+public/mastra.duckdb.wal
+
+# Importer workspace — keep folder structure, ignore dropped documents
+src/mastra/workspaces/importer/input/*
+!src/mastra/workspaces/importer/input/.gitkeep
+src/mastra/workspaces/importer/classified/*
+!src/mastra/workspaces/importer/classified/.gitkeep

@@ -1,0 +1,14 @@
+[[sources]]
+id = "wikijs"
+description = "Wiki.js PostgreSQL database (read-only access for Onnia agent)"
+dsn = "postgres://wikijs_readonly:${WIKIJS_DB_READONLY_PASSWORD}@db:5432/wiki?sslmode=disable"
+
+[[tools]]
+name = "execute_sql"
+source = "wikijs"
+readonly = true
+max_rows = 500
+
+[[tools]]
+name = "search_objects"
+source = "wikijs"
